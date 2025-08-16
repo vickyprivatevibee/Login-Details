@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Firebase_form</title>
+    <link rel="stylesheet" href="style.css" />
+  
+  </head>
+  <body>
+    <div class="box">
+      <div class="form">
+        <h2>Login Form</h2>
+        <form id="userForm">
+          <div class="inputbox">
+            <input type="text" id="username" required />
+            <span>Username</span>
+          </div>
+          <div class="inputbox">
+            <input type="email" id="email" required />
+            <span>E-mail</span>
+          </div>
+          <div class="inputbox">
+            <input type="text" id="phone" required />
+            <span>Phone Number</span>
+          </div>
+          <input type="submit" value="Submit" class="sub" id="submit" />
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      // Import Firebase
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+      import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+      // Your Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyAKKovVlI-qzIZQBpYvR4ZnvR6Sa8scE6I",
+        authDomain: "im-vicky.firebaseapp.com",
+        databaseURL: "https://im-vicky-default-rtdb.firebaseio.com/", // ✅ Required for DB
+        projectId: "im-vicky",
+        storageBucket: "im-vicky.firebasestorage.app",
+        messagingSenderId: "664438986650",
+        appId: "1:664438986650:web:59245fa3d629adad2c0c23",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // Submit Event
+      document.getElementById("userForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        if (!username || !email || !phone) {
+          alert("Please fill all fields!");
+          return;
+        }
+
+        set(ref(db, "users/" + username), {
+          username: username,
+          email: email,
+          phone: phone,
+        })
+          .then(() => {
+            alert("✅ Data saved successfully!");
+            document.getElementById("userForm").reset(); // clear form after submit
+          })
+          .catch((error) => {
+            alert("❌ Error: " + error);
+          });
+      });
+    </script>
+  </body>
+</html>
